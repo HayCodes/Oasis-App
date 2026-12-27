@@ -20,7 +20,7 @@ class ProductRepositoryImpl implements ProductRepository {
 
   @override
   AsyncEither<AllProductsResponse> getAllProducts({String? query}) async {
-    final res = await _productDataSource.getTopProducts();
+    final res = await _productDataSource.getAllProducts(query: query);
     return res.map(AllProductsResponse.fromJson);
   }
 

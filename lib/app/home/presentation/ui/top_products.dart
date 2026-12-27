@@ -70,7 +70,7 @@ class ProductToolbar extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            '$itemCount items',
+            itemCount == 1 ? '1 item' : '$itemCount items',
             style: GoogleFonts.jost(
               fontSize: 12,
               color: AppColors.textSecondary,

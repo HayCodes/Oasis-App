@@ -175,8 +175,8 @@ class ApiClient {
           return Exception('Request timed out.');
         case DioExceptionType.badResponse:
           final status = e.response?.statusCode;
-          final data = e.response?.data as Map<String, dynamic>?;
-          final msg = data?['message'] ?? 'Server error';
+          final data = e.response?.data;
+          final msg = (data is Map ? data['message'] : null) ?? 'Server error';
           return Exception('[$status] $msg');
         case DioExceptionType.connectionError:
           return Exception('No internet connection.');
