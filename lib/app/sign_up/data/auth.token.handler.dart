@@ -247,8 +247,11 @@ class TokenInterceptor extends Interceptor {
     DioException err,
     ErrorInterceptorHandler handler,
   ) async {
+    // Error bodies aren't always JSON (a gateway can return an HTML page).
+    final data = err.response?.data;
+    final message = data is Map ? data['message'] : null;
     final isExpiredSession =
-        (err.response?.data?['message'] ?? '').toString().contains(
+        (message ?? '').toString().contains(
           'Unauthenticated',
         ) &&
         err.response?.statusCode == 401;
